@@ -1,0 +1,13 @@
+[project]
+name = "codev_utils"
+description = "Codeveloped utils"
+version = "0.0.1"
+readme = "README.md"
+authors = [
+    { name = "Ruud de Klerk", email = "ruud@codeveloped.nl" }
+]
+dependencies = [
+]
+
+[project.urls]
+Repository = "https://github.com/codeveloped/codev_utils"

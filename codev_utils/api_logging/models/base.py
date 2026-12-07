@@ -2,9 +2,14 @@ import datetime
 
 from django.db import models
 from django.utils.translation import gettext_lazy as _
-from lib.models import nullable
 
-from codev_utils.api_logging import choices, managers
+from . import choices, managers
+
+
+OPTIONAL = {
+    'null': True,
+    'blank': True,
+}
 
 
 class BaseOption(models.Model):
@@ -91,7 +96,7 @@ class APICall(models.Model):
     body = models.TextField(_("Request body"), blank=True, default="")
 
     request_duration = models.DecimalField(
-        max_digits=6, decimal_places=3, null=True, blank=True
+        max_digits=6, decimal_places=3, **OPTIONAL
     )
     response = models.TextField(_("Response body"), blank=True, default="")
     # status_code = StatusCodeForeignKey(StatusCode, **optional)
@@ -107,6 +112,6 @@ class APICall(models.Model):
         elapsed = datetime.datetime.now() - self._started
 
         # Reduce elapsed precision from microseconds to milliseconds before saving
-        self.request_duration = int(elapsed.total_seconds() * 1000) / 1000.0
+        self.request_duration = round(elapsed.total_seconds(), 3)
 
         return super().save(*args, **kwargs)

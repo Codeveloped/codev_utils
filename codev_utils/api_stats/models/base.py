@@ -1,6 +1,14 @@
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
+from codev_utils.api.model_fields import SubscriberForeignKey
+from . import fields
+
+OPTIONAL = {
+    'null': True,
+    'blank': True,
+}
+
 
 class SubscriberStat(models.Model):
     class Meta:
@@ -9,7 +17,7 @@ class SubscriberStat(models.Model):
 
     date = models.DateField(_("Date"))
     # call_type = CallTypeForeignKey(CallType)
-    subscriber = SubscriberForeignKey(on_delete=models.PROTECT, **nullable)
+    subscriber = SubscriberForeignKey(on_delete=models.PROTECT, **OPTIONAL)
 
     request_count = models.PositiveIntegerField(_("Requests"))
     error_count = models.PositiveIntegerField(_("Errors"))
